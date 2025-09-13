@@ -9,6 +9,12 @@ import (
 	"time"
 )
 
+
+/*
+| crc32: u32 | ts: u64 | klen: u32 | vlen: u32 | key | value |
+*/
+
+
 // Compact rewrites only the latest live keys into a new file, dropping old versions & tombstones.
 func (db *DB) Compact() error {
 	db.mu.Lock()
